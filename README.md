@@ -1,42 +1,64 @@
 # DOOM-CORE OS
+## Module 3 - Memory Management
 
-## Operating Systems Semester End Project
+Group Number: 1
+Assigned Contributor: Ali Haider
+Roll Number: 242801
+Kernel: 5.15.180-G1-DOOM-CORE
 
-Design, Customization and Recompilation of
-the Linux Kernel, an Open-Source Operating System.
+## Features
 
-## Development Environment
+- Real-time memory monitoring on request.
+- Total, used and free RAM statistics.
+- Low-memory warning below 72 MB of free RAM.
+- Custom /proc/memstat_g1 interface.
+- 72 MB memory allocation testing.
+- Kernel module loading and unloading.
 
-- Ubuntu 20.04.4 LTS
-- VMware Workstation
-- Architecture: x86_64
-- RAM: 4 GB
-- Swap: 5 GB
-- Language: C
-- Compiler: GCC 9.4.0
+## Files
 
-## Project Modules
+- memstat.c: Kernel memory monitoring module.
+- memtest.c: Memory allocation testing program.
+- Makefile: Compilation and cleanup instructions.
 
-1. Kernel Build and System Calls
-2. Process Scheduler
-3. Memory Management
-4. Device Driver and I/O
+## Compilation
 
-## Project Configuration
+make
 
-## Project Configuration
+## Load Module
 
-- OS Name: DOOM-CORE OS
-- Group Number: 1
-- Linux Kernel Version: 5.15.180
-- Custom Kernel: 5.15.180-G1-DOOM-CORE
-- Development Platform: Ubuntu 20.04.4 LTS
-- Virtualization: VMware Workstation
-- SCHED_RR Time Slice: 100 ms
-- Memory Threshold: 72 MB
-- Kernel Build Status: Successfully Compiled and Booted
+sudo insmod memstat.ko
 
-## Group Members
-Ameen Bilal 242681 (module 1 and 4)
-Ali Huzaifa 242690 (module 2)
-Ali Haider 242801 (module 3)
+## View Memory Statistics
+
+cat /proc/memstat_g1
+
+## Test Memory Allocation
+
+./memtest & PID=$!; sleep 3; cat /proc/memstat_g1; wait "$PID"; cat /proc/memstat_g1
+
+## Unload Module
+
+sudo rmmod memstat
+
+## Testing Results
+
+Total Memory: 3884 MB
+Used Memory Before Allocation: 1556 MB
+Used Memory During Allocation: 1608 MB
+Used Memory After Release: 1537 MB
+Memory Recovered: 71 MB
+
+## Verification
+
+- Compilation: PASSED
+- Module Loading: PASSED
+- Memory Monitoring: PASSED
+- Memory Allocation: PASSED
+- Memory Release: PASSED
+- Warning Logic: PASSED (temporary 3000 MB threshold)
+- Original 72 MB Threshold Restored: PASSED
+- Module Unloading: PASSED
+
+Tested successfully on Ubuntu using VMware.
+Actual memory exhaustion was not performed.
