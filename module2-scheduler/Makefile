@@ -1,6 +1,6 @@
 obj-m += schedinfo.o
 
-KDIR := $(HOME)/NexusOS/linux-source/linux-5.15.180
+KDIR ?= /lib/modules/$(shell uname -r)/build
 
 all:
 	$(MAKE) -C $(KDIR) M=$(CURDIR) modules
